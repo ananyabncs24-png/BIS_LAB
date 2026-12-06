@@ -3,3 +3,10 @@
 import numpy as np
 
 # Your entire PSO code
+
+import time
+
+start = time.perf_counter()
+end = time.perf_counter()
+
+print("Execution time:", end - start, "seconds")

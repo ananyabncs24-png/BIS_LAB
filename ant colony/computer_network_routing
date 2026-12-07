@@ -1,0 +1,134 @@
+import random
+
+class NetworkACO:
+    def __init__(self, topology, alpha=1.0, beta=2.0, evaporation_rate=0.2, q=100.0):
+        """
+        :param topology: Dict of {node: {neighbor: latency_ms}}
+        :param alpha: Importance of pheromone trail (historical path quality)
+        :param beta: Importance of heuristic desirability (1 / link latency)
+        :param evaporation_rate: Rate (0 to 1) at which old pheromones decay
+        :param q: Pheromone deposit factor
+        """
+        self.topology = topology
+        self.alpha = alpha
+        self.beta = beta
+        self.evaporation_rate = evaporation_rate
+        self.q = q
+        
+        # Initialize uniform pheromone levels on all active network links
+        self.pheromones = {
+            u: {v: 1.0 for v in neighbors}
+            for u, neighbors in topology.items()
+        }
+
+    def _select_next_hop(self, current_node, visited):
+        """Probabilistically choose the next router based on pheromone & latency."""
+        neighbors = [n for n in self.topology[current_node] if n not in visited]
+        if not neighbors:
+            return None  # Dead end (packet dropped / loop prevention)
+
+        probabilities = []
+        denominator = 0.0
+
+        for neighbor in neighbors:
+            tau = self.pheromones[current_node][neighbor] ** self.alpha
+            latency = self.topology[current_node][neighbor]
+            eta = (1.0 / latency) ** self.beta  # Heuristic: lower latency = higher desirability
+            score = tau * eta
+            probabilities.append((neighbor, score))
+            denominator += score
+
+        # Roulette wheel selection
+        pick = random.uniform(0, denominator)
+        current_sum = 0.0
+        for neighbor, score in probabilities:
+            current_sum += score
+            if current_sum >= pick:
+                return neighbor
+        return probabilities[-1][0]
+
+    def _send_ant(self, source, destination, max_hops=20):
+        """Simulate a single control packet (ant) exploring from source to destination."""
+        path = [source]
+        visited = {source}
+        total_latency = 0.0
+        current_node = source
+
+        while current_node != destination and len(path) <= max_hops:
+            next_hop = self._select_next_hop(current_node, visited)
+            if next_hop is None:
+                return None, float('inf')  # Failed to reach destination
+            
+            total_latency += self.topology[current_node][next_hop]
+            path.append(next_hop)
+            visited.add(next_hop)
+            current_node = next_hop
+
+        if current_node == destination:
+            return path, total_latency
+        return None, float('inf')
+
+    def _update_pheromones(self, successful_ants):
+        """Evaporate old trails and reinforce links used by successful ants."""
+        # 1. Evaporation (simulates aging of routing table entries)
+        for u in self.pheromones:
+            for v in self.pheromones[u]:
+                self.pheromones[u][v] *= (1.0 - self.evaporation_rate)
+                # Prevent pheromones from hitting absolute zero
+                self.pheromones[u][v] = max(self.pheromones[u][v], 1e-5)
+
+        # 2. Reinforcement (backward ants updating routing tables)
+        for path, latency in successful_ants:
+            deposit = self.q / latency
+            for i in range(len(path) - 1):
+                u, v = path[i], path[i + 1]
+                self.pheromones[u][v] += deposit
+
+    def find_optimal_route(self, source, destination, num_ants=30, iterations=50):
+        """Run the colony simulation to converge on the best network path."""
+        best_path = None
+        best_latency = float('inf')
+
+        for _ in range(iterations):
+            successful_ants = []
+            for _ in range(num_ants):
+                path, latency = self._send_ant(source, destination)
+                if path is not None:
+                    successful_ants.append((path, latency))
+                    if latency < best_latency:
+                        best_latency = latency
+                        best_path = path
+
+            self._update_pheromones(successful_ants)
+
+        return best_path, best_latency
+
+
+# --- Example Usage ---
+if __name__ == "__main__":
+    # Directed network graph: {Router: {Neighbor_Router: Link_Latency_in_ms}}
+    network_graph = {
+        "R1": {"R2": 5, "R3": 12},
+        "R2": {"R3": 4, "R4": 15, "R5": 20},
+        "R3": {"R2": 4, "R4": 6, "R6": 18},
+        "R4": {"R5": 5, "R6": 8},
+        "R5": {"R6": 3},
+        "R6": {}
+    }
+
+    router_aco = NetworkACO(
+        topology=network_graph,
+        alpha=1.0,
+        beta=2.0,
+        evaporation_rate=0.25
+    )
+
+    optimal_path, total_delay = router_aco.find_optimal_route(
+        source="R1",
+        destination="R6",
+        num_ants=25,
+        iterations=40
+    )
+
+    print(f"Optimal Route: {' -> '.join(optimal_path)}")
+    print(f"Total Latency: {total_delay} ms")

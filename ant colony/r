@@ -1,0 +1,28 @@
+
+1. The Core ACO Math (Probabilistic Transition & Evaporation)
+
+• Paper: "Ant System: Optimization by a Colony of Cooperating Agents" — Marco Dorigo, Vittorio Maniezzo, and Alberto Colorni (IEEE Transactions on Systems, Man, and Cybernetics, 1996).
+• How it maps to the code:
+	• Transition rule (_select_next_hop): Uses the classic Ant System probability formula combining pheromone intensity (\(\tau ^{\alpha }\)) and local heuristic desirability (\(\eta ^{\beta }\), set here to \(1 / \text{latency}\)).
+	• Global pheromone update (_update_pheromones): Implements the "Ant-Cycle" update rule from this paper, where pheromones evaporate globally by factor \((1 - \rho)\) and successful ants deposit pheromone inversely proportional to total path cost (\(Q / L\)).
+
+2. Packet-Switched Network Routing (Forward & Backward Ants)
+https://jair.org/index.php/jair/article/view/10217
+
+• Paper: AntNet: Distributed Stigmergetic Control for Communications Networks — Gianni Di Caro and Marco Dorigo (Journal of Artificial Intelligence Research, 1998; originally Technical Report IRIDIA 97-12, 1997).
+• How it maps to the code:
+	• Two-phase exploration (_send_ant & _update_pheromones): Introduces the concept of lightweight control packets ("forward ants") traveling from source to destination while recording visited nodes to prevent routing loops, followed by updating routing tables along the discovered path based on trip time/latency. (Note: Full AntNet also maintains local traffic-model statistics at each node, which were omitted in the script to keep it concise.)
+
+3. Early Telecommunications Routing & Load Balancing
+https://journals.sagepub.com/doi/10.1177/105971239700500203
+• Paper: Ant-Based Load Balancing in Telecommunications Networks — Ruud Schoonderwoerd, Owen E. Holland, Janet L. Bruten, and Leon J. M. Rothkrantz (Adaptive Behavior, 1997).
+• How it maps to the code:
+	• Pheromone routing tables (self.pheromones): Pioneered the Ant-Based Control (ABC) model, showing that nodes in a communication network can replace static shortest-path tables with probability distributions driven by artificial pheromones to route around congestion.
+
+
+image processing
+• ACO Image Edge Detection (Core Algorithm). An Ant Colony Optimization Algorithm for Image Edge Detection by Jing Tian, Weiyu Yu, and Shengli Xie (2008 IEEE Congress on Evolutionary Computation), indexed on Semantic Scholar. This paper introduced the 4-clique intensity variation heuristic (compute_heuristic in the code), the 8-connected pixel grid traversal, and the memory/tabu list mechanism to prevent ants from backtracking.
+• Ant Colony System Mechanics. Ant Colony System: A Cooperative Learning Approach to the Traveling Salesman Problem by Marco Dorigo and Luca Maria Gambardella (1997 IEEE Transactions on Evolutionary Computation), available on IEEE Xplore. This foundational paper established the transition probability formula (\(\tau^\alpha \cdot \eta^\beta\)), as well as the separate local pheromone update (phi) and global evaporation (rho) rules used in the movement loop.
+• Final Edge Thresholding. A Threshold Selection Method from Gray-Level Histograms by Nobuyuki Otsu (1979 IEEE Transactions on Systems, Man, and Cybernetics), available on IEEE Xplore. Tian et al. (2008) specifically pair their ACO pheromone matrix with Otsu's automatic thresholding method (cv2.THRESH_OTSU) to convert the continuous pheromone trail map into a final binary edge image.
+https://research.ijcaonline.org/volume68/number15/pxc3887158.pdf
+https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=4310076

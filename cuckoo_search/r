@@ -4,3 +4,6 @@ repository.mdx.ac.uk+1
 Full research paper PDF
 
 Original IEEE publication
+• Foundational Algorithm: The original mathematical model using Lévy flights was introduced in Xin-She Yang and Suash Deb's paper, Cuckoo Search via Lévy Flights (summarized in this ResearchGate Cuckoo Search Overview).
+• Forest Fire WSN Deployment: Applying Cuckoo Search to optimize sensor coverage in forest environments is detailed in ResearchGate Fireproof Sensor Layout Study (The Optimal Layout of Fireproof Sensor Network Based on Improved Cuckoo Algorithm on Mountainous Forest Land).
+• WSN Coverage Optimization: The grid-discretization fitness method used in the code below follows the coverage maximization model found in MDPI Enhanced Cuckoo Search WSN Study and Baghdad Science Journal WSN Coverage Study.

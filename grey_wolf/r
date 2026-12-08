@@ -1,0 +1,42 @@
+Here is a curated list of key research papers covering Grey Wolf Optimization (GWO) applied to Linear Quadratic Regulator (LQR) tuning across robotics, UAVs, inverted pendulums, and energy systems.
+Both clickable links and raw URLs are included below so you can copy them easily.
+
+1. Quadcopters & UAV Attitude Control
+
+• MDPI Engineering Proceedings: Robustness Analysis of LQR-PID Controller Based on PSO and GWO for Quadcopter Attitude Stabilization (2025)
+	• Focus: Compares GWO and PSO for tuning LQR Q and R matrices on a 3-DOF hover quadcopter under external disturbances.
+	• Copy URL: https://www.mdpi.com/2673-4591/87/1/105 [1] (https://www.mdpi.com/2673-4591/87/1/105)
+• Europe PMC: Multi-Objective Grey Wolf Optimizer-Tuned LQR Attitude Control of a Three-DOF Hover System (2026)
+	• Focus: Uses a Multi-Objective Grey Wolf Optimizer (MOGWO) to optimize diagonal elements of Q and R for UAV attitude stabilization.
+	• Copy URL: https://europepmc.org/articles/pmc13024574?pdf=render [1] (https://europepmc.org/articles/pmc13024574?pdf=render)
+• PMC: Hybrid Grey Wolf–Cuckoo Search Optimized Linear Quadratic Regulator for Robust Quadrotor Control (2025)
+	• Focus: Combines GWO's global exploration with Cuckoo Search's local exploitation to tune LQR weighting matrices for quadrotor trajectory and altitude control.
+	• Copy URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC12749968/ [1] (https://www.researchgate.net/publication/399166027_Hybrid_grey_Wolf-Cuckoo_search_optimized_linear_quadratic_regulator_for_robust_quadrotor_control), [2] (https://pmc.ncbi.nlm.nih.gov/articles/PMC12749968/)
+
+2. Inverted Pendulum & Benchmark Control Systems
+
+• IJACSA: Linear Quadratic Regulator Design for Position Control of an Inverted Pendulum by Grey Wolf Optimizer
+	• Focus: Classic benchmark study applying GWO to find optimal LQR Q and R weights for simultaneously stabilizing pendulum angle and cart position.
+	• Copy URL: https://thesai.org/Publications/ViewPaper?Volume=9&Issue=4&Code=IJACSA&SerialNo=3 [1] (https://thesai.org/Publications/ViewPaper?Volume=9&Issue=4&Code=IJACSA&SerialNo=3), [2] (https://www.researchgate.net/publication/324966895_Linear_Quadratic_Regulator_Design_for_Position_Control_of_an_Inverted_Pendulum_by_Grey_Wolf_Optimizer)
+• SciOpen (CMC): An Inverted Pendulum System Control with Fuzzy Linear Quadratic Regulator Method: Experimental Validation (2025)
+	• Focus: Evaluates GWO-tuned LQR (GWO-LQR) alongside GWO-tuned Fuzzy LQR on physical inverted pendulum hardware, demonstrating reduced settling time and peak overshoot.
+	• Copy URL: https://www.sciopen.com/article/10.32604/cmc.2025.066920 [1] (https://www.sciopen.com/article/10.32604/cmc.2025.066920)
+
+3. Robotics & Manipulators
+
+• MDPI Biomimetics: Design of Adaptive LQR Control Based on Improved Grey Wolf Optimization for Multi-Fingered Robotic Hands (2025)
+	• Focus: Proposes an Improved GWO (IGWO) to systematically tune LQR weighting matrices for nonlinear robotic hand dynamics, benchmarked against PID.
+	• Copy URL: https://www.mdpi.com/2313-7673/10/7/423 [1] (https://www.mdpi.com/2313-7673/10/7/423), [2] (https://pmc.ncbi.nlm.nih.gov/articles/PMC12293023/)
+• Majlesi Journal of Electrical Engineering: A New LQR Optimal Control for a Single-Link Flexible Joint Manipulator Based on Grey Wolf Optimizer
+	• Focus: Applies GWO to optimize LQR regulator weights for minimizing overshoot and settling time in flexible-joint industrial robot arms.
+	• Copy URL: https://oiccpress.com/mjee/article/view/4759 [1] (https://oiccpress.com/mjee/article/view/4759)
+
+4. Power & Energy Systems
+
+• ScienceDirect (Energy Reports): Improved Gray Wolf Optimization Tuned Linear Quadratic Regulator for Hybrid Energy Storage Systems (2026)
+	• Focus: Uses IGWO-LQR for voltage regulation and power distribution across batteries, supercapacitors, and fuel cells in hybrid electric vehicles.
+	• Copy URL: https://www.sciencedirect.com/science/article/pii/S2352484726002854 [1] (https://www.sciencedirect.com/science/article/pii/S2352484726002854)
+If you are writing a literature review or implementing a specific paper's methodology, let me know:
+• Your target application domain (e.g., power grids, active suspension, UAVs, robotics)
+• Whether you need multi-objective GWO (MOGWO) or hybrid GWO variants
+I can narrow down the search to papers matching your exact plant model or objective function.

@@ -1,1 +1,104 @@
 
+• Cellular Evolutionary Algorithms (cEAs): The core structure—arranging candidate solutions on a 2D toroidal (wrap-around) grid and restricting interaction to a Von Neumann neighborhood (North, South, East, West)—is a classic metaheuristic paradigm popularized in evolutionary computation literature (notably by researchers like Darrell Whitley and Enrique Alba).
+• Arithmetic Crossover & Gaussian Mutation: The update rule (alpha * best_neighbor + (1 - alpha) * self + noise) is a standard continuous-space variation operator used in Differential Evolution (DE), Particle Swarm Optimization (PSO), and real-coded Genetic Algorithms.
+• Standard Python Libraries: The implementation relies on standard documentation patterns for NumPy (vectorized matrix multiplication and grid indexing) and Joblib (Parallel and delayed for embarrassingly parallel fitness evaluations).
+
+1. An Asynchronous Parallel Implementation of a Cellular Genetic Algorithm for Combinatorial Optimization (2009)
+Authors: Gabriel Luque, Enrique Alba and Bernabé Dorronsoro.
+
+Objective: Investigate parallel implementations of cellular genetic algorithms using locally interacting, grid-structured populations.
+
+Relevance to your code:
+- Grid-based population.
+- Local neighbourhood interactions.
+- Parallel computation.
+- Evolutionary optimization.
+Research paper — ACM Digital Library 
+DOI
+
+
+Your implementation is synchronous rather than asynchronous, so this is a supporting reference, not the exact algorithm implemented.
+2. Comparing Synchronous and Asynchronous Cellular Genetic Algorithms (2002)
+Authors: Enrique Alba, Mario Giacobini, Marco Tomassini and Sergio Romero.
+
+Objective: Compare different cellular population update strategies and study their effects on optimization.
+
+Relevance to your code:
+- Two-dimensional grid.
+- Local selection of neighbours.
+- Synchronous population updates using a temporary grid.
+- Exploration and exploitation.
+Download research paper (PDF) 
+cea.dorronsoro.es
+
+
+1. An Asynchronous Parallel Implementation of a Cellular Genetic Algorithm for Combinatorial Optimization (2009)
+Authors: Gabriel Luque, Enrique Alba and Bernabé Dorronsoro.
+
+Objective: Investigate parallel implementations of cellular genetic algorithms using locally interacting, grid-structured populations.
+
+Relevance to your code:
+- Grid-based population.
+- Local neighbourhood interactions.
+- Parallel computation.
+- Evolutionary optimization.
+Research paper — ACM Digital Library 
+DOI
+https://doi.org/10.1145/1569901.1570088?utm_source=chatgpt.com
+
+Your implementation is synchronous rather than asynchronous, so this is a supporting reference, not the exact algorithm implemented.
+2. Comparing Synchronous and Asynchronous Cellular Genetic Algorithms (2002)
+Authors: Enrique Alba, Mario Giacobini, Marco Tomassini and Sergio Romero.
+
+Objective: Compare different cellular population update strategies and study their effects on optimization.
+
+Relevance to your code:
+- Two-dimensional grid.
+- Local selection of neighbours.
+- Synchronous population updates using a temporary grid.
+- Exploration and exploitation.
+Download research paper (PDF) 
+cea.dorronsoro.es
+https://cea.dorronsoro.es/documents/AGTR02.pdf?utm_source=chatgpt.com
+
+This would be my preferred paper for your lab, because its synchronous cellular model closely relates to your implementation.
+3. The Exploration/Exploitation Tradeoff in Dynamic Cellular Genetic Algorithms (2005)
+Authors: Enrique Alba and Bernabé Dorronsoro.
+
+Publication: IEEE Transactions on Evolutionary Computation.
+
+Objective: Study how grid structures and neighbourhood sizes influence optimization performance.
+
+Relevance to your code:
+- Neighbourhood-based optimization.
+- Local selection.
+- Population diversity.
+- Exploration and exploitation.
+Research paper — IEEE 
+DBLP+1
+https://doi.org/10.1109/TEVC.2005.843751?utm_source=chatgpt.com
+
+4. Cellular Genetic Algorithms (2008)
+Authors: Enrique Alba and Bernabé Dorronsoro.
+
+This is a research reference book rather than a paper. It contains dedicated chapters on parallel cellular genetic algorithms and continuous optimization.
+
+Springer reference book 
+Springer
+
+Supporting open-source library
+Joblib — Official parallel computing documentation
+https://link.springer.com/book/10.1007/978-0-387-77610-1?utm_source=chatgpt.com
+https://joblib.readthedocs.io/en/stable/parallel.html?utm_source=chatgpt.com
+Joblib — GitHub repository
+https://github.com/joblib/joblib?utm_source=chatgpt.com
+6. Pseudocode for your exact program
+BEGIN
+
+    Load large dataset X and target values y
+    Define MSE as fitness function
+
+    Initialize grid with random weight vectors
+    Initialize global best solution
+
+    FOR each iteration:

@@ -1,1 +1,33 @@
 
+
+Primary Source for the Code & GEP Concepts
+
+Gene Expression Programming: A New Adaptive Algorithm for Solving Problems
+• This is the seminal paper that introduced the separation of the linear genotype (Karva notation) and the branched phenotype (expression trees), the Head-Tail structural rule (\(t = h(n - 1) + 1\)) used in the Python code, and the symbolic regression benchmark. You can read the full text on arXiv.
+Gene Expression Programming: Mathematical Modeling by an Artificial Intelligence
+2002·Candida Ferreira
+• This follow-up book expanded on the original 2001 paper, formalizing multi-genic chromosomes, numerical constant creation (GEP-RNC), and non-coding regions (introns).
+
+Foundational Sources for the Comparison (GA & GP)
+
+Adaptation in Natural and Artificial Systems
+1975·John Henry Holland
+• Establishes the standard Genetic Algorithm (GA) framework using fixed-length linear strings where the genotype and phenotype are identical—the baseline used in the comparison table.
+Genetic Programming: On the Programming of Computers by Means of Natural Selection
+1992·John Koza
+• Introduces tree-based program evolution (GP), which Ferreira directly aimed to improve upon by eliminating tree bloat and invalid syntax during crossover.
+primary
+https://arxiv.org/abs/cs/0102027
+
+complex systems journel
+https://www.complex-systems.com/abstracts/v13_i02_a01/
+book
+https://link.springer.com/book/10.1007/3-540-32849-1
+mit press
+https://mitpress.mit.edu/9780262581110/adaptation-in-natural-and-artificial-systems/
+koza
+https://mitpress.mit.edu/9780262111706/genetic-programming/
+python libraries 
+https://github.com/ShuhuaGao/geppy
+https://github.com/DEAP/deap
+
